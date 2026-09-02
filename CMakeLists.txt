@@ -23,9 +23,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-cmake_minimum_required(VERSION 3.29.3)
+cmake_minimum_required(VERSION 3.30.5)
 
-project(QCVECheckReport VERSION 0.3 LANGUAGES CXX)
+project(QCVECheckReport VERSION 0.4 LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
@@ -51,8 +51,11 @@ set(TS_FILES QCVECheckReport_en_US.ts)
 set(PROJECT_FORMS
     qcvecheckapp.ui
     dialogimportcvereport.ui
-    mdisubwindow.ui
-    dialogimportcvedb.ui
+    dialogimportsbomcvereport.ui
+    dialogimportnvddb.ui
+    dialogimportnvdjsonrepo.ui
+    dialogoptions.ui
+    mdireport.ui
     mdicvedata.ui
     mdipdfreport.ui
 )
@@ -73,18 +76,23 @@ set(PROJECT_HEADERS
     DAO/nvddao.h
     DAO/productdao.h
     qcvecheckapp.h
+    optionsmanager.h
     qsqlitemanager.h
     jsoncvecheckreportmanager.h
     dialogimportcvereport.h
-    mdisubwindow.h
+    dialogimportsbomcvereport.h
+    dialogimportnvddb.h
+    dialogimportnvdjsonrepo.h
+    dialogoptions.h
+    mdireport.h
     reportdata.h
-    dialogimportcvedb.h
     mdicvedata.h
     mdipdfreport.h
     html2pdfconverter.h
 )
 
 set(PROJECT_SOURCES
+    DAO/abstractdao.cpp
     DAO/cvereportdao.cpp
     DAO/packagedao.cpp
     DAO/packageproductdao.cpp
@@ -93,13 +101,17 @@ set(PROJECT_SOURCES
     DAO/productdao.cpp
     main.cpp
     qcvecheckapp.cpp
+    optionsmanager.cpp
     qsqlitemanager.cpp
     jsoncvecheckreportmanager.cpp
     dialogimportcvereport.cpp
-    mdisubwindow.cpp
+    dialogimportsbomcvereport.cpp
+    dialogimportnvddb.cpp
+    dialogimportnvdjsonrepo.cpp
+    dialogoptions.cpp
+    mdireport.cpp
     reportdata.cpp
     qsqltableview.cpp
-    dialogimportcvedb.cpp
     mdicvedata.cpp
     mdipdfreport.cpp
     html2pdfconverter.cpp
@@ -108,33 +120,39 @@ set(PROJECT_SOURCES
 
 set(PROJECT_DOCUMENTATION
     Documentation/CVEReportCVEs.png
+    Documentation/CVEReportSummary.png
+    Documentation/ImportedJson.png
+    Documentation/MainWindow.png
     Documentation/CVEReportGeneralInformation.png
+    Documentation/ImportNVDDb.png
+    Documentation/NVD-CVE-2024-45490.png
+    Documentation/QtKitConfiguration.png
     Documentation/CVEReportIgnoredCVEs.png
+    Documentation/DatabaseStructure.md
+    Documentation/Options.png
+    Documentation/ImportCVEReport.png
+    Documentation/ImportSBOMCVEReport.png
+    Documentation/OpenNVDJsonRepo.png
+    Documentation/SavePDFReport.png
+    Documentation/ImportCVEReportSuccess.png
+    Documentation/SearchCVEs.png
+    Documentation/HTMLReport.png
+    Documentation/ImportNVDJsonRepo.png
+    Documentation/OpenJsonReportFile.png
     Documentation/CVEReportNavigator.png
     Documentation/CVEReportPackages.png
-    Documentation/CVEReportSummary.png
+    Documentation/Report.pdf
     Documentation/cvss-v2-guide.pdf
     Documentation/cvss-v30-specification_v1.9.pdf
     Documentation/cvss-v31-specification_r1.pdf
     Documentation/cvss-v40-specification.pdf
-    Documentation/CVSSDescription.md
-    Documentation/DatabaseStructure.md
-    Documentation/FileMenu.png
-    Documentation/gnu-gpl-v3.0.md
-    Documentation/HTMLReport.png
-    Documentation/ImportCVEDb.png
-    Documentation/ImportedJson.png
-    Documentation/Index.md
-    Documentation/MainWindow.png
-    Documentation/NVD-CVE-2024-45490.png
-    Documentation/OpenDialog.png
     Documentation/QCVECheckReport.md
-    Documentation/QtKitConfiguration.png
-    Documentation/Report.pdf
-    Documentation/SavePDFReport.png
-    Documentation/SearchCVEs.png
-    Documentation/SoftwareArchitecture.md
     Documentation/SoftwareDescription.md
+    Documentation/SoftwareArchitecture.md
+    Documentation/Index.md
+    Documentation/gnu-gpl-v3.0.md
+    LICENSE
+    README.md
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -146,8 +164,6 @@ qt_add_executable(QCVECheckReport
         ${PROJECT_SOURCES}
         ${PROJECT_DOCUMENTATION}
         QCVECheckReportResources.qrc
-        LICENSE
-        README.md
     )
 
 # Define target properties for Android with Qt 6 as:

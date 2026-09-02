@@ -20,8 +20,9 @@ Fields of CVEReport table are:
 Fields of NVD table are:
 * ID: Unique identifier of CVE
 * Summary: Description of CVE
-* SCOREV2: Score of NVD V2
-* SCOREV3: Score of NVD V3
+* SCOREV2: Score of NVD V2.0
+* SCOREV3: Score of NVD V3.0 or V3.1
+* SCOREV4: Score of NVD V4
 * Modified: Date of modification of CVE
 * Vector: Vector that can be used to attack system affected by CVE vulnerability
 * VectorString: Vector of attack score metrics - It maybe CVSS2.0, CVSS3.0, CVSS3.1 and CVSS4.0 score metric.

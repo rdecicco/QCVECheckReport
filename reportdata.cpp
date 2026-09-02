@@ -32,8 +32,16 @@
 #include "DTO/packagedto.h"
 #include "qsqlitemanager.h"
 #include <QMessageBox>
-#include <fstream>
 #include <qfileinfo.h>
+
+const QString NameWidth{"100"};
+const QString LayerWidth{"100"};
+const QString VersionWidth{"100"};
+const QString NVDIDWidth{"80"};
+const QString CVSSScoreWidth{"80"};
+const QString VectorWidth{"100"};
+const QString VectorStringWidth{"100"};
+const QString SummaryWidth{"100"};
 
 ReportData::ReportData(const QString reportFile, QSQLiteManager *sqlManager, QObject *parent)
     : QObject{parent}, reportName(reportFile), sqliteManager(sqlManager)
@@ -296,15 +304,16 @@ QString ReportData::getHtmlReport()
     QString htmlReport;
     htmlReport.append("<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN \"http://www.w3.org/TR/html4/strict.dtd\">");
     htmlReport.append("<HTML>");
-    htmlReport.append(getHtmlHeader());
-    htmlReport.append(getHtmlBody());
+    htmlReport.append(getHtmlReportHeader());
+    htmlReport.append(getHtmlReportBody());
     htmlReport.append("</HTML>");
 
     QFile htmlReportFile{"HTMLReport.html"};
-    htmlReportFile.open(QFile::WriteOnly);
-    htmlReportFile.write(htmlReport.toStdString().c_str());
-    htmlReportFile.flush();
-    htmlReportFile.close();
+    if (htmlReportFile.open(QFile::WriteOnly)) {
+        htmlReportFile.write(htmlReport.toStdString().c_str());
+        htmlReportFile.flush();
+        htmlReportFile.close();
+    }
 
     return htmlReport;
 }
@@ -496,7 +505,7 @@ QString ReportData::setStyleSheet()
     return htmlStyle;
 }
 
-QString ReportData::getHtmlHeader()
+QString ReportData::getHtmlReportHeader()
 {
     QString htmlHeader = QString("<HEAD>"
                                  "<TITLE>%1</TITLE>"
@@ -505,7 +514,7 @@ QString ReportData::getHtmlHeader()
     return htmlHeader;
 }
 
-QString ReportData::getHtmlBody()
+QString ReportData::getHtmlReportBody()
 {
     QString htmlBody = QString("<BODY>");
     htmlBody.append("<DIV id='pagelayout' style='overflow-x:auto;'>");
@@ -660,21 +669,21 @@ QString ReportData::getHtmlReportUnpatchedCriticalCVEs()
                 "<TR><TH colspan='9'>" +
                 QString("<B>%1</B>").arg(tr("Unpatched Critical CVEs")) +
                 "</TH></TR>"
-                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>Link</TH></TR>"
+                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>VectorString</TH></TR>"
                 "</THEAD>");
     html.append("<TBODY>");
     for (auto& cve : cves)
     {
         html.append("<TR>");
-        html.append("<TD width=150>" + cve.at(1).toString() + "</TD>"); //Name
-        html.append("<TD width=150>" + cve.at(2).toString() + "</TD>"); //Layer
-        html.append("<TD width=240>" + cve.at(3).toString() + "</TD>"); //Version
-        html.append("<TD width=150>" + cve.at(6).toString() + "</TD>"); //NVDID
-        html.append("<TD width=100>" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
-        html.append("<TD width=100>" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
-        html.append("<TD width=100>" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
-        html.append("<TD width=180>" + cve.at(10).toString() + "</TD>"); //Vector
-        html.append("<TD>" + cve.at(11).toString() + "</TD>"); //Link
+        html.append("<TD width=" + NameWidth + ">" + cve.at(1).toString() + "</TD>"); //Name
+        html.append("<TD width=" + LayerWidth + ">" + cve.at(2).toString() + "</TD>"); //Layer
+        html.append("<TD width=" + VersionWidth + ">" + cve.at(3).toString() + "</TD>"); //Version
+        html.append("<TD width=" + NVDIDWidth + ">" + cve.at(6).toString() + "</TD>"); //NVDID
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
+        html.append("<TD width=" + VectorWidth + ">" + cve.at(10).toString() + "</TD>"); //Vector
+        html.append("<TD width=" + VectorStringWidth + ">" + cve.at(11).toString() + "</TD>"); //VectorString
         html.append("</TR>");
     }
     html.append("</TBODY>");
@@ -691,21 +700,21 @@ QString ReportData::getHtmlReportUnpatchedHighCVEs()
                 "<TR><TH colspan='9'>" +
                 QString("<B>%1</B>").arg(tr("Unpatched High CVEs")) +
                 "</TH></TR>"
-                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>Link</TH></TR>"
+                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>VectorString</TH></TR>"
                 "</THEAD>");
     html.append("<TBODY>");
     for (auto& cve : cves)
     {
         html.append("<TR>");
-        html.append("<TD width=150>" + cve.at(1).toString() + "</TD>"); //Name
-        html.append("<TD width=150>" + cve.at(2).toString() + "</TD>"); //Layer
-        html.append("<TD width=240>" + cve.at(3).toString() + "</TD>"); //Version
-        html.append("<TD width=150>" + cve.at(6).toString() + "</TD>"); //NVDID
-        html.append("<TD width=100>" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
-        html.append("<TD width=100>" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
-        html.append("<TD width=100>" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
-        html.append("<TD width=180>" + cve.at(10).toString() + "</TD>"); //Vector
-        html.append("<TD>" + cve.at(11).toString() + "</TD>"); //Link
+        html.append("<TD width=" + NameWidth + ">" + cve.at(1).toString() + "</TD>"); //Name
+        html.append("<TD width=" + LayerWidth + ">" + cve.at(2).toString() + "</TD>"); //Layer
+        html.append("<TD width=" + VersionWidth + ">" + cve.at(3).toString() + "</TD>"); //Version
+        html.append("<TD width=" + NVDIDWidth + ">" + cve.at(6).toString() + "</TD>"); //NVDID
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
+        html.append("<TD width=" + VectorWidth + ">" + cve.at(10).toString() + "</TD>"); //Vector
+        html.append("<TD width=" + VectorStringWidth + ">" + cve.at(11).toString() + "</TD>"); //VectorString
         html.append("</TR>");
     }
     html.append("</TBODY>");
@@ -722,21 +731,21 @@ QString ReportData::getHtmlReportUnpatchedMediumCVEs()
                 "<TR><TH colspan='9'>" +
                 QString("<B>%1</B>").arg(tr("Unpatched Medium CVEs")) +
                 "</TH></TR>"
-                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>Link</TH></TR>"
+                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>VectorString</TH></TR>"
                 "</THEAD>");
     html.append("<TBODY>");
     for (auto& cve : cves)
     {
         html.append("<TR>");
-        html.append("<TD width=150>" + cve.at(1).toString() + "</TD>"); //Name
-        html.append("<TD width=150>" + cve.at(2).toString() + "</TD>"); //Layer
-        html.append("<TD width=240>" + cve.at(3).toString() + "</TD>"); //Version
-        html.append("<TD width=150>" + cve.at(6).toString() + "</TD>"); //NVDID
-        html.append("<TD width=100>" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
-        html.append("<TD width=100>" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
-        html.append("<TD width=100>" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
-        html.append("<TD width=180>" + cve.at(10).toString() + "</TD>"); //Vector
-        html.append("<TD>" + cve.at(11).toString() + "</TD>"); //Link
+        html.append("<TD width=" + NameWidth + ">" + cve.at(1).toString() + "</TD>"); //Name
+        html.append("<TD width=" + LayerWidth + ">" + cve.at(2).toString() + "</TD>"); //Layer
+        html.append("<TD width=" + VersionWidth + ">" + cve.at(3).toString() + "</TD>"); //Version
+        html.append("<TD width=" + NVDIDWidth + ">" + cve.at(6).toString() + "</TD>"); //NVDID
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
+        html.append("<TD width=" + VectorWidth + ">" + cve.at(10).toString() + "</TD>"); //Vector
+        html.append("<TD width=" + VectorStringWidth + ">" + cve.at(11).toString() + "</TD>"); //VectorString
         html.append("</TR>");
     }
     html.append("</TBODY>");
@@ -753,21 +762,21 @@ QString ReportData::getHtmlReportUnpatchedLowCVEs()
                 "<TR><TH colspan='9'>" +
                 QString("<B>%1</B>").arg(tr("Unpatched Low CVEs")) +
                 "</TH></TR>"
-                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>Link</TH></TR>"
+                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>VectorString</TH></TR>"
                 "</THEAD>");
     html.append("<TBODY>");
     for (auto& cve : cves)
     {
         html.append("<TR>");
-        html.append("<TD width=150>" + cve.at(1).toString() + "</TD>"); //Name
-        html.append("<TD width=150>" + cve.at(2).toString() + "</TD>"); //Layer
-        html.append("<TD width=240>" + cve.at(3).toString() + "</TD>"); //Version
-        html.append("<TD width=150>" + cve.at(6).toString() + "</TD>"); //NVDID
-        html.append("<TD width=100>" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
-        html.append("<TD width=100>" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
-        html.append("<TD width=100>" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
-        html.append("<TD width=180>" + cve.at(10).toString() + "</TD>"); //Vector
-        html.append("<TD>" + cve.at(11).toString() + "</TD>"); //Link
+        html.append("<TD width=" + NameWidth + ">" + cve.at(1).toString() + "</TD>"); //Name
+        html.append("<TD width=" + LayerWidth + ">" + cve.at(2).toString() + "</TD>"); //Layer
+        html.append("<TD width=" + VersionWidth + ">" + cve.at(3).toString() + "</TD>"); //Version
+        html.append("<TD width=" + NVDIDWidth + ">" + cve.at(6).toString() + "</TD>"); //NVDID
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
+        html.append("<TD width=" + VectorWidth + ">" + cve.at(10).toString() + "</TD>"); //Vector
+        html.append("<TD width=" + VectorStringWidth + ">" + cve.at(11).toString() + "</TD>"); //VectorString
         html.append("</TR>");
     }
     html.append("</TBODY>");
@@ -784,21 +793,21 @@ QString ReportData::getHtmlReportUnpatchedNoneCVEs()
                 "<TR><TH colspan='9'>" +
                 QString("<B>%1</B>").arg(tr("Unpatched None CVEs")) +
                 "</TH></TR>"
-                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>Link</TH></TR>"
+                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>VectorString</TH></TR>"
                 "</THEAD>");
     html.append("<TBODY>");
     for (auto& cve : cves)
     {
         html.append("<TR>");
-        html.append("<TD width=150>" + cve.at(1).toString() + "</TD>"); //Name
-        html.append("<TD width=150>" + cve.at(2).toString() + "</TD>"); //Layer
-        html.append("<TD width=240>" + cve.at(3).toString() + "</TD>"); //Version
-        html.append("<TD width=150>" + cve.at(6).toString() + "</TD>"); //NVDID
-        html.append("<TD width=100>" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
-        html.append("<TD width=100>" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
-        html.append("<TD width=100>" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
-        html.append("<TD width=180>" + cve.at(10).toString() + "</TD>"); //Vector
-        html.append("<TD>" + cve.at(11).toString() + "</TD>"); //Link
+        html.append("<TD width=" + NameWidth + ">" + cve.at(1).toString() + "</TD>"); //Name
+        html.append("<TD width=" + LayerWidth + ">" + cve.at(2).toString() + "</TD>"); //Layer
+        html.append("<TD width=" + VersionWidth + ">" + cve.at(3).toString() + "</TD>"); //Version
+        html.append("<TD width=" + NVDIDWidth + ">" + cve.at(6).toString() + "</TD>"); //NVDID
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
+        html.append("<TD width=" + VectorWidth + ">" + cve.at(10).toString() + "</TD>"); //Vector
+        html.append("<TD width=" + VectorStringWidth + ">" + cve.at(11).toString() + "</TD>"); //VectorString
         html.append("</TR>");
     }
     html.append("</TBODY>");
@@ -815,24 +824,498 @@ QString ReportData::getHtmlReportIgnoredCVEs()
                 "<TR><TH colspan='9'>" +
                 QString("<B>%1</B>").arg(tr("Ignored CVEs")) +
                 "</TH></TR>"
-                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>Link</TH></TR>"
+                "<TR><TH>Name</TH><TH>Layer</TH><TH>Version</TH><TH>NVDID</TH><TH>CVSS4 Score</TH><TH>CVSS3 Score</TH><TH>CVSS2 Score</TH><TH>Vector</TH><TH>VectorString</TH></TR>"
                 "</THEAD>");
     html.append("<TBODY>");
     for (auto& cve : cves)
     {
         html.append("<TR>");
-        html.append("<TD width=150>" + cve.at(1).toString() + "</TD>"); //Name
-        html.append("<TD width=150>" + cve.at(2).toString() + "</TD>"); //Layer
-        html.append("<TD width=240>" + cve.at(3).toString() + "</TD>"); //Version
-        html.append("<TD width=150>" + cve.at(6).toString() + "</TD>"); //NVDID
-        html.append("<TD width=100>" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
-        html.append("<TD width=100>" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
-        html.append("<TD width=100>" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
-        html.append("<TD width=180>" + cve.at(10).toString() + "</TD>"); //Vector
-        html.append("<TD>" + cve.at(11).toString() + "</TD>"); //Link
+        html.append("<TD width=" + NameWidth + ">" + cve.at(1).toString() + "</TD>"); //Name
+        html.append("<TD width=" + LayerWidth + ">" + cve.at(2).toString() + "</TD>"); //Layer
+        html.append("<TD width=" + VersionWidth + ">" + cve.at(3).toString() + "</TD>"); //Version
+        html.append("<TD width=" + NVDIDWidth + ">" + cve.at(6).toString() + "</TD>"); //NVDID
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(7).toString() + "</TD>"); //CVSS4 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(8).toString() + "</TD>"); //CVSS3 Score
+        html.append("<TD width=" + CVSSScoreWidth + ">" + cve.at(9).toString() + "</TD>"); //CVSS2 Score
+        html.append("<TD width=" + VectorWidth + ">" + cve.at(10).toString() + "</TD>"); //Vector
+        html.append("<TD width=" + VectorStringWidth +">" + cve.at(11).toString() + "</TD>"); //VectorString
         html.append("</TR>");
     }
     html.append("</TBODY>");
     html.append("</TABLE>");
     return html;
+}
+
+using VectorStringIndexMap = QHash<QString, QString>;
+using VectorStringValueMap = QHash<QPair<QString, QString>, QString>;
+
+VectorStringIndexMap vectorString20IndexMap =
+    {
+    {"AV", "Access Vector (AV)"},
+    {"AC", "Access Complexity (AC)"},
+    {"Au", "Authentication (Au)"},
+    {"C", "Confidentiality Impact (C)"},
+    {"I", "Integrity Impact (I)"},
+    {"A", "Availability Impact (A)"},
+    {"E", "Exploitability (E)"},
+    {"RL", "Remediation Level (RL)"},
+    {"RC", "Report Confidence (RC)"},
+    {"CDP", "Collateral Damage Potential (CDP)"},
+    {"TD", "Target Distribution (TD)"},
+    {"CR", "Confidentiality Requirement (CR)"},
+    {"IR", "Integrity Requirement (IR)"},
+    {"AR", "Availability Requirement (AR)"},
+    };
+
+VectorStringValueMap vectorString20ValueMap =
+    {
+    {{"AV", "L"}, "Local"},
+    {{"AV", "A"}, "Adjiacent Network"},
+    {{"AV", "N"}, "Network"},
+    {{"AC", "H"}, "High"},
+    {{"AC", "M"}, "Medium"},
+    {{"AC", "L"}, "Low"},
+    {{"Au", "M"}, "Multiply"},
+    {{"Au", "S"}, "Single"},
+    {{"Au", "N"}, "None"},
+    {{"C", "N"}, "None"},
+    {{"C", "P"}, "Partial"},
+    {{"C", "C"}, "Complete"},
+    {{"I", "N"}, "None"},
+    {{"I", "P"}, "Partial"},
+    {{"I", "C"}, "Complete"},
+    {{"A", "N"}, "None"},
+    {{"A", "P"}, "Partial"},
+    {{"A", "C"}, "Complete"},
+    {{"E", "U"}, "Unproven"},
+    {{"E", "POC"}, "Proof-of-concept"},
+    {{"E", "F"}, "Functional"},
+    {{"E", "H"}, "High"},
+    {{"E", "ND"}, "Not Defined"},
+    {{"RL", "OF"}, "Official Fix"},
+    {{"RL", "TF"}, "Temporary Fix"},
+    {{"RL", "W"}, "Workaround"},
+    {{"RL", "U"}, "Unavailable"},
+    {{"RL", "ND"}, "Not Defined"},
+    {{"RC", "UC"}, "Unconfirmed"},
+    {{"RC", "UR"}, "Uncorroborated"},
+    {{"RC", "C"}, "Confirmed"},
+    {{"RC", "ND"}, "Not Defined"},
+    {{"CDP", "N"}, "None"},
+    {{"CDP", "L"}, "Low"},
+    {{"CDP", "LM"}, "Low-Medium"},
+    {{"CDP", "MH"}, "Medium-High"},
+    {{"CDP", "H"}, "High"},
+    {{"CDP", "ND"}, "Not Defined"},
+    {{"TD", "N"}, "None"},
+    {{"TD", "L"}, "Low"},
+    {{"TD", "M"}, "Medium"},
+    {{"TD", "H"}, "High"},
+    {{"TD", "ND"}, "Not Defined"},
+    {{"CR", "L"}, "Low"},
+    {{"CR", "M"}, "Medium"},
+    {{"CR", "H"}, "High"},
+    {{"CR", "ND"}, "Not Defined"},
+    {{"IR", "L"}, "Low"},
+    {{"IR", "M"}, "Medium"},
+    {{"IR", "H"}, "High"},
+    {{"IR", "ND"}, "Not Defined"},
+    {{"AR", "L"}, "Low"},
+    {{"AR", "M"}, "Medium"},
+    {{"AR", "H"}, "High"},
+    {{"AR", "ND"}, "Not Defined"}
+    };
+
+VectorStringIndexMap vectorString30IndexMap =
+    {
+    {"AV", "Attack Vector (AV)"},
+    {"AC", "Attack Complexity (AC)"},
+    {"PR", "Privileges Required (PR)"},
+    {"UI", "User Interaction (UI)"},
+    {"S", "Scope (S)"},
+    {"C", "Confidentiality Impact (C)"},
+    {"I", "Integrity Impact (I)"},
+    {"A", "Availability Impact (A)"},
+    {"E", "Exploit Code Maturity (E)"},
+    {"RL", "Remediation Level (RL)"},
+    {"RC", "Report Confidence (RC)"},
+    {"CR", "Confidentiality Requirement (CR)"},
+    {"IR", "Integrity Requirement (IR)"},
+    {"AR", "Availability Requirement (AR)"},
+    {"MAV", "Modified Attack Vector (MAV)"},
+    {"MAC", "Modified Attack Complexity (MAC)"},
+    {"MPR", "Modified Privileges Required (MPR)"},
+    {"MUI", "Modified User Interaction (MUI)"},
+    {"MS", "Modified Scope (MS)"},
+    {"MC", "Modified Confidentiality Impact (MC)"},
+    {"MI", "Modified Integrity Impact (MI)"},
+    {"MA", "Modified Availability Impact (MA)"}
+    };
+
+VectorStringValueMap vectorString30ValueMap =
+    {
+    {{"AV", "L"}, "Local"},
+    {{"AV", "A"}, "Adjiacent Network"},
+    {{"AV", "N"}, "Network"},
+    {{"AV", "P"}, "Physical"},
+    {{"AC", "H"}, "High"},
+    {{"AC", "L"}, "Low"},
+    {{"PR", "N"}, "None"},
+    {{"PR", "L"}, "Low"},
+    {{"PR", "H"}, "High"},
+    {{"UI", "N"}, "None"},
+    {{"UI", "R"}, "Required"},
+    {{"S", "U"}, "Unchanged"},
+    {{"S", "C"}, "Changed"},
+    {{"C", "N"}, "None"},
+    {{"C", "L"}, "Low"},
+    {{"C", "H"}, "High"},
+    {{"I", "N"}, "None"},
+    {{"I", "L"}, "Low"},
+    {{"I", "H"}, "High"},
+    {{"A", "N"}, "None"},
+    {{"A", "L"}, "Low"},
+    {{"A", "H"}, "High"},
+    {{"E", "X"}, "Unproven"},
+    {{"E", "P"}, "Proof-of-concept"},
+    {{"E", "F"}, "Functional"},
+    {{"E", "H"}, "High"},
+    {{"E", "X"}, "Not Defined"},
+    {{"RL", "O"}, "Official Fix"},
+    {{"RL", "T"}, "Temporary Fix"},
+    {{"RL", "W"}, "Workaround"},
+    {{"RL", "U"}, "Unavailable"},
+    {{"RL", "X"}, "Not Defined"},
+    {{"RC", "U"}, "Unknown"},
+    {{"RC", "R"}, "Reasonable"},
+    {{"RC", "C"}, "Confirmed"},
+    {{"RC", "X"}, "Not Defined"},
+    {{"CR", "L"}, "Low"},
+    {{"CR", "M"}, "Medium"},
+    {{"CR", "H"}, "High"},
+    {{"CR", "X"}, "Not Defined"},
+    {{"IR", "L"}, "Low"},
+    {{"IR", "M"}, "Medium"},
+    {{"IR", "H"}, "High"},
+    {{"IR", "X"}, "Not Defined"},
+    {{"AR", "L"}, "Low"},
+    {{"AR", "M"}, "Medium"},
+    {{"AR", "H"}, "High"},
+    {{"AR", "X"}, "Not Defined"},
+    {{"MAV", "L"}, "Local"},
+    {{"MAV", "A"}, "Adjiacent Network"},
+    {{"MAV", "N"}, "Network"},
+    {{"MAV", "P"}, "Physical"},
+    {{"MAC", "H"}, "High"},
+    {{"MAC", "L"}, "Low"},
+    {{"MPR", "N"}, "None"},
+    {{"MPR", "L"}, "Low"},
+    {{"MPR", "H"}, "High"},
+    {{"MUI", "N"}, "None"},
+    {{"MUI", "R"}, "Required"},
+    {{"MS", "U"}, "Unchanged"},
+    {{"MS", "C"}, "Changed"},
+    {{"MC", "N"}, "None"},
+    {{"MC", "L"}, "Low"},
+    {{"MC", "H"}, "High"},
+    {{"MI", "N"}, "None"},
+    {{"MI", "L"}, "Low"},
+    {{"MI", "H"}, "High"},
+    {{"MA", "N"}, "None"},
+    {{"MA", "L"}, "Low"},
+    {{"MA", "H"}, "High"}
+    };
+
+VectorStringIndexMap vectorString31IndexMap =
+{
+    {"AV", "Attack Vector (AV)"},
+    {"AC", "Attack Complexity (AC)"},
+    {"PR", "Privileges Required (PR)"},
+    {"UI", "User Interaction (UI)"},
+    {"S", "Scope (S)"},
+    {"C", "Confidentiality Impact (C)"},
+    {"I", "Integrity Impact (I)"},
+    {"A", "Availability Impact (A)"},
+    {"E", "Exploit Code Maturity (E)"},
+    {"RL", "Remediation Level (RL)"},
+    {"RC", "Report Confidence (RC)"},
+    {"CR", "Confidentiality Requirement (CR)"},
+    {"IR", "Integrity Requirement (IR)"},
+    {"AR", "Availability Requirement (AR)"},
+    {"MAV", "Modified Attack Vector (MAV)"},
+    {"MAC", "Modified Attack Complexity (MAC)"},
+    {"MPR", "Modified Privileges Required (MPR)"},
+    {"MUI", "Modified User Interaction (MUI)"},
+    {"MS", "Modified Scope (MS)"},
+    {"MC", "Modified Confidentiality Impact (MC)"},
+    {"MI", "Modified Integrity Impact (MI)"},
+    {"MA", "Modified Availability Impact (MA)"}
+};
+
+VectorStringValueMap vectorString31ValueMap =
+{
+    {{"AV", "L"}, "Local"},
+    {{"AV", "A"}, "Adjiacent Network"},
+    {{"AV", "N"}, "Network"},
+    {{"AV", "P"}, "Physical"},
+    {{"AC", "H"}, "High"},
+    {{"AC", "L"}, "Low"},
+    {{"PR", "N"}, "None"},
+    {{"PR", "L"}, "Low"},
+    {{"PR", "H"}, "High"},
+    {{"UI", "N"}, "None"},
+    {{"UI", "R"}, "Required"},
+    {{"S", "U"}, "Unchanged"},
+    {{"S", "C"}, "Changed"},
+    {{"C", "N"}, "None"},
+    {{"C", "L"}, "Low"},
+    {{"C", "H"}, "High"},
+    {{"I", "N"}, "None"},
+    {{"I", "L"}, "Low"},
+    {{"I", "H"}, "High"},
+    {{"A", "N"}, "None"},
+    {{"A", "L"}, "Low"},
+    {{"A", "H"}, "High"},
+    {{"E", "U"}, "Unproven"},
+    {{"E", "P"}, "Proof-of-concept"},
+    {{"E", "F"}, "Functional"},
+    {{"E", "H"}, "High"},
+    {{"E", "X"}, "Not Defined"},
+    {{"RL", "O"}, "Official Fix"},
+    {{"RL", "T"}, "Temporary Fix"},
+    {{"RL", "W"}, "Workaround"},
+    {{"RL", "U"}, "Unavailable"},
+    {{"RL", "X"}, "Not Defined"},
+    {{"RC", "U"}, "Unknown"},
+    {{"RC", "R"}, "Reasonable"},
+    {{"RC", "C"}, "Confirmed"},
+    {{"RC", "X"}, "Not Defined"},
+    {{"CR", "L"}, "Low"},
+    {{"CR", "M"}, "Medium"},
+    {{"CR", "H"}, "High"},
+    {{"CR", "X"}, "Not Defined"},
+    {{"IR", "L"}, "Low"},
+    {{"IR", "M"}, "Medium"},
+    {{"IR", "H"}, "High"},
+    {{"IR", "X"}, "Not Defined"},
+    {{"AR", "L"}, "Low"},
+    {{"AR", "M"}, "Medium"},
+    {{"AR", "H"}, "High"},
+    {{"AR", "X"}, "Not Defined"},
+    {{"MAV", "L"}, "Local"},
+    {{"MAV", "A"}, "Adjiacent Network"},
+    {{"MAV", "N"}, "Network"},
+    {{"MAV", "P"}, "Physical"},
+    {{"MAC", "H"}, "High"},
+    {{"MAC", "L"}, "Low"},
+    {{"MPR", "N"}, "None"},
+    {{"MPR", "L"}, "Low"},
+    {{"MPR", "H"}, "High"},
+    {{"MUI", "N"}, "None"},
+    {{"MUI", "R"}, "Required"},
+    {{"MS", "U"}, "Unchanged"},
+    {{"MS", "C"}, "Changed"},
+    {{"MC", "N"}, "None"},
+    {{"MC", "L"}, "Low"},
+    {{"MC", "H"}, "High"},
+    {{"MI", "N"}, "None"},
+    {{"MI", "L"}, "Low"},
+    {{"MI", "H"}, "High"},
+    {{"MA", "N"}, "None"},
+    {{"MA", "L"}, "Low"},
+    {{"MA", "H"}, "High"}
+};
+
+VectorStringIndexMap vectorString40IndexMap =
+{
+    {"AV", "Attack Vector (AV)"},
+    {"AC", "Attack Complexity (AC)"},
+    {"AT", "Attack Requirements (AT)"},
+    {"PR", "Privileges Required (PR)"},
+    {"UI", "User Interaction (UI)"},
+    {"VC", "Confidentiality Impact to the Vulnerable System (VC)"},
+    {"SC", "Confidentiality Impact to the Subsequent System (SC)"},
+    {"VI", "Integrity Impact to the Vulnerable System (VI)"},
+    {"SI", "Integrity Impact to the Subsequent System (SI)"},
+    {"VA", "Availability Impact to the Vulnerable System (VA)"},
+    {"SA", "Availability Impact to the Subsequent System (SA)"},
+    {"E", "Exploit Maturity (E)"},
+    {"CR", "Confidentiality Requirement (CR)"},
+    {"IR", "Integrity Requirement (IR)"},
+    {"AR", "Availability Requirement (AR)"},
+    {"MAV", "Modified Attack Vector (MAV)"},
+    {"MAC", "Modified Attack Complexity (MAC)"},
+    {"MAT", "Modified Attack Requirements (MAT)"},
+    {"MPR", "Modified Privileges Required (MPR)"},
+    {"MUI", "Modified User Interaction (MUI)"},
+    {"MVC", "Modified Vulnerable System Confidentiality (MVC)"},
+    {"MVI", "Modified Vulnerable System Integrity (MVI)"},
+    {"MVA", "Modified Vulnerable System Availability (MVA)"},
+    {"MSC", "Modified Subsequent System Confidentiality (MSC)"},
+    {"MSI", "Modified Subsequent System Integrity (MSI)"},
+    {"MSA", "Modified Subsequent System Availability (MSA)"},
+    {"S", "Safety (S)"},
+    {"AU", "Automatable (AU)"},
+    {"U", "Provider Urgency (U)"},
+    {"R", "Recovery (R)"},
+    {"V", "Value Density (V)"},
+    {"RE", "Vulnerability Response Effort (RE)"}
+};
+
+VectorStringValueMap vectorString40ValueMap =
+{
+    {{"AV", "L"}, "Local"},
+    {{"AV", "A"}, "Adjiacent Network"},
+    {{"AV", "N"}, "Network"},
+    {{"AV", "P"}, "Physical"},
+    {{"AC", "H"}, "High"},
+    {{"AC", "L"}, "Low"},
+    {{"AT", "N"}, "None"},
+    {{"AT", "P"}, "Present"},
+    {{"PR", "N"}, "None"},
+    {{"PR", "L"}, "Low"},
+    {{"PR", "H"}, "High"},
+    {{"UI", "N"}, "None"},
+    {{"UI", "P"}, "Passive"},
+    {{"UI", "A"}, "Active"},
+    {{"VC", "N"}, "None"},
+    {{"VC", "L"}, "Low"},
+    {{"VC", "H"}, "High"},
+    {{"SC", "N"}, "None"},
+    {{"SC", "L"}, "Low"},
+    {{"SC", "H"}, "High"},
+    {{"VI", "N"}, "None"},
+    {{"VI", "L"}, "Low"},
+    {{"VI", "H"}, "High"},
+    {{"SI", "N"}, "None"},
+    {{"SI", "L"}, "Low"},
+    {{"SI", "H"}, "High"},
+    {{"VA", "N"}, "None"},
+    {{"VA", "L"}, "Low"},
+    {{"VA", "H"}, "High"},
+    {{"SA", "N"}, "None"},
+    {{"SA", "L"}, "Low"},
+    {{"SA", "H"}, "High"},
+    {{"E", "X"}, "Not Defined"},
+    {{"E", "A"}, "Attacked"},
+    {{"E", "P"}, "Proof-of-concept"},
+    {{"E", "U"}, "Unreported"},
+    {{"CR", "L"}, "Low"},
+    {{"CR", "M"}, "Medium"},
+    {{"CR", "H"}, "High"},
+    {{"CR", "X"}, "Not Defined"},
+    {{"IR", "L"}, "Low"},
+    {{"IR", "M"}, "Medium"},
+    {{"IR", "H"}, "High"},
+    {{"IR", "X"}, "Not Defined"},
+    {{"AR", "L"}, "Low"},
+    {{"AR", "M"}, "Medium"},
+    {{"AR", "H"}, "High"},
+    {{"AR", "X"}, "Not Defined"},
+    {{"MAV", "L"}, "Local"},
+    {{"MAV", "A"}, "Adjiacent Network"},
+    {{"MAV", "N"}, "Network"},
+    {{"MAV", "P"}, "Physical"},
+    {{"MAV", "X"}, "Not Defined"},
+    {{"MAC", "H"}, "High"},
+    {{"MAC", "L"}, "Low"},
+    {{"MAC", "X"}, "Not Defined"},
+    {{"MAT", "N"}, "None"},
+    {{"MAT", "P"}, "Present"},
+    {{"MAT", "X"}, "Not Defined"},
+    {{"MPR", "N"}, "None"},
+    {{"MPR", "L"}, "Low"},
+    {{"MPR", "H"}, "High"},
+    {{"MPR", "X"}, "Not Defined"},
+    {{"MUI", "N"}, "None"},
+    {{"MUI", "P"}, "Passive"},
+    {{"MUI", "A"}, "Active"},
+    {{"MUI", "X"}, "Not Defined"},
+    {{"MVC", "N"}, "None"},
+    {{"MVC", "L"}, "Low"},
+    {{"MVC", "H"}, "High"},
+    {{"MVC", "X"}, "Not Defined"},
+    {{"MVI", "N"}, "None"},
+    {{"MVI", "L"}, "Low"},
+    {{"MVI", "H"}, "High"},
+    {{"MVI", "X"}, "Not Defined"},
+    {{"MVA", "N"}, "None"},
+    {{"MVA", "L"}, "Low"},
+    {{"MVA", "H"}, "High"},
+    {{"MVA", "X"}, "Not Defined"},
+    {{"MSC", "N"}, "None"},
+    {{"MSC", "L"}, "Low"},
+    {{"MSC", "H"}, "High"},
+    {{"MSC", "X"}, "Not Defined"},
+    {{"MSI", "N"}, "None"},
+    {{"MSI", "L"}, "Low"},
+    {{"MSI", "H"}, "High"},
+    {{"MSI", "X"}, "Not Defined"},
+    {{"MSA", "N"}, "None"},
+    {{"MSA", "L"}, "Low"},
+    {{"MSA", "H"}, "High"},
+    {{"MSA", "X"}, "Not Defined"},
+    {{"S", "X"}, "Not Defined"},
+    {{"S", "P"}, "Present"},
+    {{"S", "N"}, "Negligible"},
+    {{"AU", "X"}, "Not Defined"},
+    {{"AU", "N"}, "No"},
+    {{"AU", "Y"}, "Yes"},
+    {{"U", "X"}, "Not Defined"},
+    {{"U", "R"}, "Red"},
+    {{"U", "A"}, "Amber"},
+    {{"U", "G"}, "Green"},
+    {{"U", "C"}, "Clear"},
+    {{"R", "X"}, "Not Defined"},
+    {{"R", "A"}, "Automatic"},
+    {{"R", "U"}, "User"},
+    {{"R", "I"}, "Irrecoverable"},
+    {{"V", "X"}, "Not Defined"},
+    {{"V", "D"}, "Diffuse"},
+    {{"V", "C"}, "Concentrated"},
+    {{"RE", "X"}, "Not Defined"},
+    {{"RE", "L"}, "Low"},
+    {{"RE", "M"}, "Moderate"},
+    {{"RE", "H"}, "High"}
+};
+
+QString ReportData::decodeVectorString(const QString& vectorString) {
+    auto decodeIndex = [](const VectorStringIndexMap& vectorStringMap, const QString& index1)
+    {
+        return vectorStringMap.value(index1);
+    };
+
+    auto decodeValue = [](const VectorStringValueMap& vectorStringMap, const QString& index1, const QString& index2)
+    {
+        return vectorStringMap.value({index1, index2});
+    };
+
+    QString description{ QString("<B>%1</B><BR><BR>").arg(vectorString) };
+
+    if (vectorString.startsWith("CVSS:4.0")) {
+        QStringList vectorList = vectorString.mid(9).split('/');
+        for (auto it = vectorList.cbegin(); it != vectorList.cend(); ++it) {
+            QStringList indexes = it->split(":");
+            description.append(QString("%1: %2<BR>").arg(decodeIndex(vectorString40IndexMap, indexes.at(0)), decodeValue(vectorString40ValueMap, indexes.at(0), indexes.at(1))));
+        }
+    } else if (vectorString.startsWith("CVSS:3.1")) {
+        QStringList vectorList = vectorString.mid(9).split('/');
+        for (auto it = vectorList.cbegin(); it != vectorList.cend(); ++it) {
+            QStringList indexes = it->split(":");
+            description.append(QString("%1: %2<BR>").arg(decodeIndex(vectorString31IndexMap, indexes.at(0)), decodeValue(vectorString31ValueMap, indexes.at(0), indexes.at(1))));
+        }
+    } else if (vectorString.startsWith("CVSS:3.0")) {
+        QStringList vectorList = vectorString.mid(9).split('/');
+        for (auto it = vectorList.cbegin(); it != vectorList.cend(); ++it) {
+            QStringList indexes = it->split(":");
+            description.append(QString("%1: %2<BR>").arg(decodeIndex(vectorString30IndexMap, indexes.at(0)), decodeValue(vectorString30ValueMap, indexes.at(0), indexes.at(1))));
+        }
+    } else if (!vectorString.isEmpty()) {
+        QStringList vectorList = vectorString.split('/');
+        for (auto it = vectorList.cbegin(); it != vectorList.cend(); ++it) {
+            QStringList indexes = it->split(":");
+            description.append(QString("%1: %2<BR>").arg(decodeIndex(vectorString20IndexMap, indexes.at(0)), decodeValue(vectorString20ValueMap, indexes.at(0), indexes.at(1))));
+        }
+    }
+    return description;
 }

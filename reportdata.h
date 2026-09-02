@@ -189,6 +189,8 @@ public:
     QTextDocument* GenerateHtmlReport();
     QString getHtmlReport();
 
+    static QString decodeVectorString(const QString& vectorString);
+
 public slots:
     void selectPackages(bool showUnpatchedOnly, int entries, int page, const QString &filter);
     void selectCVEs(qint64 packageID, const QString& status, const QString& vector, double startingCVSS4, double endingCVSS4, double startingCVSS3, double endingCVSS3, double startingCVSS2, double endingCVSS2, int entries, int page, const QString& filter);
@@ -209,8 +211,8 @@ private:
     bool CalculateSummary();
     QPdfWriter* pdfWriter;    
     QString setStyleSheet();
-    QString getHtmlHeader();
-    QString getHtmlBody();
+    QString getHtmlReportHeader();
+    QString getHtmlReportBody();
     QString getHtmlReportGeneralInformation();
     QString getHtmlReportSummary();
     QString getHtmlReportPackages();

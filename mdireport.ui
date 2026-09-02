@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MdiSubWindow</class>
- <widget class="QWidget" name="MdiSubWindow">
+ <class>MdiReport</class>
+ <widget class="QWidget" name="MdiReport">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1278</width>
-    <height>646</height>
+    <width>1600</width>
+    <height>800</height>
    </rect>
   </property>
   <layout class="QGridLayout" name="gridLayoutMdiSubWindow">
@@ -20,28 +20,28 @@
       </size>
      </property>
      <property name="verticalScrollBarPolicy">
-      <enum>Qt::ScrollBarAlwaysOn</enum>
+      <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
      </property>
      <property name="sizeAdjustPolicy">
-      <enum>QAbstractScrollArea::AdjustToContents</enum>
+      <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustToContents</enum>
      </property>
      <property name="widgetResizable">
       <bool>true</bool>
      </property>
      <property name="alignment">
-      <set>Qt::AlignCenter</set>
+      <set>Qt::AlignmentFlag::AlignCenter</set>
      </property>
      <widget class="QWidget" name="scrollAreaWidgetContents">
       <property name="geometry">
        <rect>
         <x>0</x>
-        <y>-1941</y>
-        <width>1244</width>
-        <height>2567</height>
+        <y>-768</y>
+        <width>1566</width>
+        <height>2579</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayoutScrollAreaWidget">
-       <item alignment="Qt::AlignTop">
+       <item alignment="Qt::AlignmentFlag::AlignTop">
         <widget class="QGroupBox" name="groupBoxGeneralInformation">
          <property name="title">
           <string>CVE Report General Information</string>
@@ -110,7 +110,7 @@
          </layout>
         </widget>
        </item>
-       <item alignment="Qt::AlignTop">
+       <item alignment="Qt::AlignmentFlag::AlignTop">
         <widget class="QGroupBox" name="groupBoxSummary">
          <property name="minimumSize">
           <size>
@@ -169,7 +169,7 @@
                    </size>
                   </property>
                   <property name="alignment">
-                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                   <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
                   </property>
                   <property name="readOnly">
                    <bool>true</bool>
@@ -191,7 +191,7 @@
                    </size>
                   </property>
                   <property name="alignment">
-                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                   <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
                   </property>
                   <property name="readOnly">
                    <bool>true</bool>
@@ -229,7 +229,7 @@
                    </size>
                   </property>
                   <property name="alignment">
-                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                   <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
                   </property>
                   <property name="readOnly">
                    <bool>true</bool>
@@ -267,7 +267,7 @@
                    </size>
                   </property>
                   <property name="alignment">
-                   <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                   <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
                   </property>
                   <property name="readOnly">
                    <bool>true</bool>
@@ -357,7 +357,7 @@
             <item row="0" column="1" rowspan="2">
              <spacer name="horizontalSpacer">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -388,7 +388,7 @@
             </item>
             <item row="0" column="0">
              <layout class="QVBoxLayout" name="verticalLayout">
-              <item alignment="Qt::AlignRight">
+              <item alignment="Qt::AlignmentFlag::AlignRight">
                <widget class="QCheckBox" name="checkBoxOnlyUnfixedPackages">
                 <property name="minimumSize">
                  <size>
@@ -403,10 +403,10 @@
                  </size>
                 </property>
                 <property name="layoutDirection">
-                 <enum>Qt::RightToLeft</enum>
+                 <enum>Qt::LayoutDirection::RightToLeft</enum>
                 </property>
                 <property name="inputMethodHints">
-                 <set>Qt::ImhPreferUppercase</set>
+                 <set>Qt::InputMethodHint::ImhPreferUppercase</set>
                 </property>
                 <property name="text">
                  <string>Show Unpatched Only</string>
@@ -521,7 +521,7 @@
             <item>
              <spacer name="horizontalSpacerPackagesTop">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -569,9 +569,9 @@
            </layout>
           </item>
           <item row="1" column="0">
-           <widget class="QTableWidget" name="tableWidgetPackages">
+           <widget class="QTableView" name="tableViewPackages">
             <property name="sizeAdjustPolicy">
-             <enum>QAbstractScrollArea::AdjustIgnored</enum>
+             <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustIgnored</enum>
             </property>
             <property name="sortingEnabled">
              <bool>true</bool>
@@ -579,77 +579,24 @@
             <property name="wordWrap">
              <bool>false</bool>
             </property>
-            <attribute name="horizontalHeaderCascadingSectionResizes">
-             <bool>false</bool>
+            <attribute name="horizontalHeaderMinimumSectionSize">
+             <number>0</number>
             </attribute>
-            <attribute name="horizontalHeaderDefaultSectionSize">
-             <number>170</number>
-            </attribute>
-            <attribute name="horizontalHeaderStretchLastSection">
+            <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
              <bool>true</bool>
             </attribute>
-            <attribute name="verticalHeaderCascadingSectionResizes">
-             <bool>false</bool>
+            <attribute name="verticalHeaderMinimumSectionSize">
+             <number>0</number>
             </attribute>
-            <attribute name="verticalHeaderStretchLastSection">
-             <bool>true</bool>
+            <attribute name="verticalHeaderDefaultSectionSize">
+             <number>21</number>
             </attribute>
-            <column>
-             <property name="text">
-              <string>Name</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Layer</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Version</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Critical</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>High</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Medium</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Low</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>None</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Unpatched</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Ignored</string>
-             </property>
-            </column>
            </widget>
           </item>
          </layout>
         </widget>
        </item>
-       <item alignment="Qt::AlignTop">
+       <item alignment="Qt::AlignmentFlag::AlignTop">
         <widget class="QGroupBox" name="groupBoxCVEs">
          <property name="minimumSize">
           <size>
@@ -730,7 +677,7 @@
             <item>
              <spacer name="horizontalSpacerCVEsTop">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -839,7 +786,7 @@
             <item>
              <spacer name="horizontalSpacerCVEsBottom">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -936,9 +883,9 @@
            </widget>
           </item>
           <item row="3" column="0">
-           <widget class="QTableWidget" name="tableWidgetCVEs">
+           <widget class="QTableView" name="tableViewCVEs">
             <property name="sizeAdjustPolicy">
-             <enum>QAbstractScrollArea::AdjustIgnored</enum>
+             <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustIgnored</enum>
             </property>
             <property name="sortingEnabled">
              <bool>true</bool>
@@ -946,64 +893,24 @@
             <property name="wordWrap">
              <bool>false</bool>
             </property>
-            <attribute name="horizontalHeaderCascadingSectionResizes">
-             <bool>false</bool>
+            <attribute name="horizontalHeaderMinimumSectionSize">
+             <number>0</number>
             </attribute>
-            <attribute name="horizontalHeaderDefaultSectionSize">
-             <number>100</number>
-            </attribute>
-            <attribute name="horizontalHeaderStretchLastSection">
+            <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
              <bool>true</bool>
             </attribute>
-            <attribute name="verticalHeaderCascadingSectionResizes">
-             <bool>false</bool>
+            <attribute name="verticalHeaderMinimumSectionSize">
+             <number>0</number>
             </attribute>
-            <column>
-             <property name="text">
-              <string>Package</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Layer</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Version</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Status</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>CVE</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>CVSS3 Score</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Attack Vector</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Fixed Version</string>
-             </property>
-            </column>
+            <attribute name="verticalHeaderDefaultSectionSize">
+             <number>21</number>
+            </attribute>
            </widget>
           </item>
          </layout>
         </widget>
        </item>
-       <item alignment="Qt::AlignTop">
+       <item alignment="Qt::AlignmentFlag::AlignTop">
         <widget class="QGroupBox" name="groupBoxIgnoredCVEs">
          <property name="minimumSize">
           <size>
@@ -1080,7 +987,7 @@
               <item>
                <spacer name="horizontalSpacerIgnoredCVETop">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -1191,7 +1098,7 @@
             <item>
              <spacer name="horizontalSpacerIgnoredCVEsTop">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -1239,9 +1146,9 @@
            </layout>
           </item>
           <item row="1" column="0">
-           <widget class="QTableWidget" name="tableWidgetIgnoredCVEs">
+           <widget class="QTableView" name="tableViewIgnoredCVEs">
             <property name="sizeAdjustPolicy">
-             <enum>QAbstractScrollArea::AdjustIgnored</enum>
+             <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustIgnored</enum>
             </property>
             <property name="sortingEnabled">
              <bool>true</bool>
@@ -1249,48 +1156,18 @@
             <property name="wordWrap">
              <bool>false</bool>
             </property>
-            <attribute name="horizontalHeaderCascadingSectionResizes">
-             <bool>false</bool>
+            <attribute name="horizontalHeaderMinimumSectionSize">
+             <number>0</number>
             </attribute>
-            <attribute name="horizontalHeaderDefaultSectionSize">
-             <number>170</number>
-            </attribute>
-            <attribute name="horizontalHeaderStretchLastSection">
+            <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
              <bool>true</bool>
             </attribute>
-            <attribute name="verticalHeaderCascadingSectionResizes">
-             <bool>false</bool>
+            <attribute name="verticalHeaderMinimumSectionSize">
+             <number>0</number>
             </attribute>
-            <column>
-             <property name="text">
-              <string>Package</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Layer</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Version</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>CVE</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>Link</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>CVSS3 Score</string>
-             </property>
-            </column>
+            <attribute name="verticalHeaderDefaultSectionSize">
+             <number>21</number>
+            </attribute>
            </widget>
           </item>
          </layout>

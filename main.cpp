@@ -34,6 +34,7 @@
 #include <initializer_list>
 #include <signal.h>
 #include <unistd.h>
+#include "optionsmanager.h"
 
 void ignoreUnixSignals(std::initializer_list<int> ignoreSignals) {
     // all these signals will be ignored.
@@ -77,6 +78,8 @@ int main(int argc, char *argv[])
             break;
         }
     }
+
+    optionsManager.loadOptions();
 
     QCVECheckApp w;
     w.show();

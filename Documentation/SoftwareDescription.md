@@ -5,15 +5,20 @@ QCVECheckReport tool is able to import Json CVECheck report and show it in a mor
 ![Image](./MainWindow.png "Main window")
 The main window present a file menu that has following items:
 
-![Image](./FileMenu.png "File Menu")
+* Import SBOM CVE Check Report let opening of dialog for import SBOM CVE Report and associatd NVD Json Repo: \
+![Image](./ImportSBOMCVEReport.png "Open Dialog")
 
-* Open item let opening of Open Dialog: \
-![Image](./OpenDialog.png "Open Dialog")
+* Import NVD Json Repo item let import a new version of NVD Json repo independently by a Json report \
+![Image](./ImportNVDJsonRepo.png "Import NVD DB Dialog")
 
-Open Dialog let you import Json report created by CVECheck tool and its associated NVDB DB by NIST
+* Import CVE Check Report item let opening of dialog for importing a CVE report and associated NVD DB: \
+![Image](./ImportCVEReport.png "Open Dialog")
 
-* Import CVE DB item let import a new version of NVDB DB independently by a Json report \
-![Image](./ImportCVEDb.png "Import CVE DB Dialog")
+* Import NVD DB item let import a new version of NVD DB independently by a Json report \
+![Image](./ImportNVDDb.png "Import NVD DB Dialog")
+
+* Options item let set application options \
+![Image](./Options.png "Import NVD DB Dialog")
 
 * Exit item let exit by QCVECheckReport application
 

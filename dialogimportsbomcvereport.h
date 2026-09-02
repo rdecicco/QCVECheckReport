@@ -1,7 +1,7 @@
 /*!
    QCVECheckReport project
 
-   @file: dialogimportcvedb.h
+   @file: dialogimportsbomcvereport.h
 
    @author: Raffaele de Cicco <decicco.raffaele@gmail.com>
 
@@ -25,33 +25,36 @@
    limitations under the License.
  */
 
-#ifndef DIALOGIMPORTCVEDB_H
-#define DIALOGIMPORTCVEDB_H
+#ifndef DIALOGIMPORTSBOMCVEREPORT_H
+#define DIALOGIMPORTSBOMCVEREPORT_H
 
 #include <QDialog>
 
 namespace Ui {
-class DialogImportCVEDB;
+class DialogImportSBOMCVEReport;
 }
 
-class DialogImportCVEDB : public QDialog
+class DialogImportSBOMCVEReport : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit DialogImportCVEDB(QWidget *parent = nullptr);
-    ~DialogImportCVEDB();
-    QString getCVEDbFileName() { return CVEDBFileName; };
+    explicit DialogImportSBOMCVEReport(QWidget *parent = nullptr);
+    ~DialogImportSBOMCVEReport();
+    QString getJsonReportFileName() { return jsonReportFileName; };
+    QString getNVDJsonRepoPath() { return NVDJsonRepoPath; };
 
 protected slots:
     void accept() override;
 
 private slots:
-    void on_pushButtonOpenCVEDbFileName_clicked();
+    void on_pushButtonOpenJsonReportFileName_clicked();
+    void on_pushButtonOpenNVDJsonRepoPath_clicked();
 
 private:
-    Ui::DialogImportCVEDB *ui;
-    QString CVEDBFileName;
+    Ui::DialogImportSBOMCVEReport *ui;
+    QString jsonReportFileName;
+    QString NVDJsonRepoPath;
 };
 
-#endif // DIALOGIMPORTCVEDB_H
+#endif // DIALOGIMPORTSBOMCVEREPORT_H

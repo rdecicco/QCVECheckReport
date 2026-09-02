@@ -6,6 +6,4 @@
 
 [Database Structure](./DatabaseStructure.md)
 
-[CVSS Description](./CVSSDescription.md)
-
 [Software Architecture](./SoftwareArchitecture.md)
